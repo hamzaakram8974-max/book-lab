@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookVerse Ultimate Monkeytype Clone</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:'JetBrains Mono', monospace;
+  background:linear-gradient(135deg,#1e1e1e,#111111);
+  color:#ccc;
+  text-align:center;
+}
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  background:#111;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:28px;
+  font-weight:bold;
+  color:#f5b942;
+}
+.menu span{
+  margin:0 8px;
+  cursor:pointer;
+  color:#aaa;
+}
+.menu span:hover,
+.menu .active{
+  color:#f5b942;
+}
+.time span{
+  margin:0 8px;
+  cursor:pointer;
+  color:#aaa;
+}
+.time span:hover{
+  color:#f5b942;
+}
+.container{
+  margin-top:60px;
+}
+#timer{
+  font-size:22px;
+  color:#f5b942;
+  margin-bottom:15px;
+}
+#difficulty{
+  margin-bottom:10px;
+}
+#text{
+  width:85%; /* thoda wider taake zyada lafz fit ho */
+  margin:20px auto;
+  font-size:18px; /* font size reduce */
+  line-height:28px; /* line height reduce */
+  text-align:left;
+  min-height:140px;
+  white-space:pre-wrap;
+  display:inline-block;
+  letter-spacing:0.5px; /* letters closer */
+}
+.correct{
+  color:#0f0;
+  transition: all 0.15s ease;
+}
+.wrong{
+  color:#f00;
+  transition: all 0.15s ease;
+}
+.cursor{
+  display:inline-block;
+  width:2px;
+  background:white;
+  animation: blink 1s step-start infinite;
+  margin-left:-1px;
+  vertical-align:bottom;
+}
+@keyframes blink{
+  50%{opacity:0;}
+}
+.result{
+  margin-top:20px;
+  font-size:20px;
+  color:#f5b942;
+}
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  font-size:16px;
+  cursor:pointer;
+  background:#f5b942;
+  border:none;
+  color:#111;
+  font-weight:bold;
+  border-radius:4px;
+}
+button:hover{
+  background:#e0a800;
+}
+.leaderboard{
+  margin-top:20px;
+  width:70%;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:left;
+  color:#f5b942;
+}
+.leaderboard h3{
+  margin-bottom:5px;
+}
+input[type=number]{
+  width:80px;
+  padding:5px;
+  font-size:16px;
+  margin-left:10px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">BookVerse</div>
+  <div class="menu">
+    <span>punctuation</span>
+    <span>numbers</span>
+    <span class="active">time</span>
+    <span>words</span>
+    <span>quote</span>
+    <span>zen</span>
+  </div>
+  <div class="time">
+    <span onclick="setTime(15)">15</span>
+    <span onclick="setTime(30)">30</span>
+    <span onclick="setTime(60)">60</span>
+    <input id="customTime" type="number" placeholder="sec">
+    <button onclick="setCustomTime()">Set</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div id="difficulty">
+    Difficulty:
+    <select id="diffSelect" onchange="setDifficulty(this.value)">
+      <option value="easy">Easy</option>
+      <option value="medium" selected>Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+  </div>
+  <div id="timer">Time: 30</div>
+  <div id="text"></div>
+  <div class="result">
+    <p id="speed"></p>
+    <p id="accuracy"></p>
+  </div>
+  <button onclick="restartTest()">Restart</button>
+  <div class="leaderboard">
+    <h3>Leaderboard:</h3>
+    <ul id="scores"></ul>
+  </div>
+</div>
+
+<script>
+const wordSets={
+  easy:["book","read","learn","test","school","word","type","code","student","learned"],
+  medium:["book","science","people","world","learn","future","history","knowledge","system","design","language"],
+  hard:["computer","internet","education","typing","practice","reading","library","programming","development","technology"]
+};
+let currentSet=wordSets.medium;
+
+let textElement=document.getElementById("text");
+let timerElement=document.getElementById("timer");
+let speedElement=document.getElementById("speed");
+let accuracyElement=document.getElementById("accuracy");
+let scoresElement=document.getElementById("scores");
+
+let timer;
+let time=30;
+let started=false;
+let fullText="";
+let typedText="";
+let leaderboard=[];
+
+// Hidden input for typing
+let inputElement=document.createElement("input");
+inputElement.style.opacity=0;
+inputElement.style.position="absolute";
+inputElement.style.left="-9999px";
+document.body.appendChild(inputElement);
+
+// Load leaderboard
+if(localStorage.getItem("bookverseLeaderboard")){
+  leaderboard=JSON.parse(localStorage.getItem("bookverseLeaderboard"));
+  renderLeaderboard();
+}
+
+// Generate text with smooth animation
+function generateText(){
+  fullText="";
+  typedText="";
+  for(let i=0;i<40;i++){
+    fullText+=currentSet[Math.floor(Math.random()*currentSet.length)]+" ";
+  }
+  textElement.innerHTML="";
+  let i=0;
+  let interval=setInterval(()=>{
+    textElement.innerHTML+=fullText[i];
+    i++;
+    if(i>=fullText.length){
+      clearInterval(interval);
+      showCursor();
+    }
+  },8);
+  inputElement.value="";
+  inputElement.disabled=false;
+  speedElement.innerText="";
+  accuracyElement.innerText="";
+  started=false;
+}
+
+function showCursor(){
+  textElement.innerHTML+=`<span class="cursor"></span>`;
+}
+
+generateText();
+
+function setDifficulty(level){
+  if(level==="easy") currentSet=wordSets.easy;
+  if(level==="medium") currentSet=wordSets.medium;
+  if(level==="hard") currentSet=wordSets.hard;
+  generateText();
+}
+
+function setTime(t){
+  time=t;
+  timerElement.innerText="Time: "+time;
+  clearInterval(timer);
+  generateText();
+}
+function setCustomTime(){
+  let val=parseInt(document.getElementById("customTime").value);
+  if(val>0) setTime(val);
+}
+
+document.addEventListener("keydown",(e)=>{
+  if(!started && e.key.length===1) inputElement.focus();
+});
+
+inputElement.addEventListener("input",function(){
+  typedText=inputElement.value;
+  if(!started){
+    startTimer();
+    started=true;
+  }
+  highlightText();
+});
+
+function startTimer(){
+  timer=setInterval(()=>{
+    time--;
+    timerElement.innerText="Time: "+time;
+    if(time<=0){
+      clearInterval(timer);
+      finishTest();
+    }
+  },1000);
+}
+
+function highlightText(){
+  let resultHTML="";
+  for(let i=0;i<fullText.length;i++){
+    if(i<typedText.length){
+      if(typedText[i]===fullText[i]) resultHTML+=`<span class="correct">${fullText[i]}</span>`;
+      else resultHTML+=`<span class="wrong">${fullText[i]}</span>`;
+    }else{
+      resultHTML+=fullText[i];
+    }
+  }
+  resultHTML+=`<span class="cursor"></span>`;
+  textElement.innerHTML=resultHTML;
+}
+
+function finishTest(){
+  inputElement.disabled=true;
+  let typedWords=typedText.trim().split(/\s+/).length;
+  let wpm=Math.round(typedWords*(60/(30-time)));
+  speedElement.innerText="Speed: "+wpm+" WPM";
+
+  let correct=0;
+  for(let i=0;i<typedText.length;i++){
+    if(typedText[i]===fullText[i]) correct++;
+  }
+  let accuracy=Math.round((correct/fullText.length)*100);
+  accuracyElement.innerText="Accuracy: "+accuracy+"%";
+
+  leaderboard.push({wpm:wpm,accuracy:accuracy});
+  leaderboard.sort((a,b)=>b.wpm-a.wpm);
+  if(leaderboard.length>5) leaderboard.pop();
+  localStorage.setItem("bookverseLeaderboard",JSON.stringify(leaderboard));
+  renderLeaderboard();
+}
+
+function restartTest(){
+  clearInterval(timer);
+  time=30;
+  timerElement.innerText="Time: "+time;
+  generateText();
+}
+
+function renderLeaderboard(){
+  scoresElement.innerHTML="";
+  leaderboard.forEach((score,index)=>{
+    let li=document.createElement("li");
+    li.innerText=`${index+1}. WPM: ${score.wpm}, Accuracy: ${score.accuracy}%`;
+    scoresElement.appendChild(li);
+  });
+}
+</script>
+</body>
+</html>

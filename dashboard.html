@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - BookVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* === Modern High-Level Dashboard CSS === */
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 0;
+  color: #333;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+  background: rgba(255,255,255,0.97);
+  border-radius: 25px;
+  padding: 2rem;
+  width: 95%;
+  max-width: 900px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.dashboard-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+}
+
+/* Profile Card */
+.profile-card {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+.profile-card img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 4px solid #0070f3;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease;
+}
+.profile-card img:hover { transform: scale(1.05); }
+.profile-card h2 {
+  color: #0070f3;
+  margin-bottom: 0.5rem;
+  font-size: 1.9rem;
+}
+.profile-card p { margin: 0.3rem 0; font-size: 0.95rem; color: #555; }
+
+/* Sections */
+.section { margin-bottom: 2.5rem; }
+.section h3 {
+  color: #0070f3;
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+  position: relative;
+}
+.section h3::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #0070f3;
+  margin-top: 5px;
+  border-radius: 2px;
+}
+
+/* Book Grid */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+.book-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  padding: 0.8rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.3);
+}
+.book-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+}
+.book-card p {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+}
+.book-card button {
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#0070f3,#00c6ff);
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.book-card button:hover {
+  background: linear-gradient(135deg,#005bb5,#0092d1);
+  transform: translateY(-2px);
+}
+
+/* Test Section Buttons - Alhda Style */
+#subjectButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+#subjectButtons button {
+  flex: 1 1 45%;
+  margin: 0.3rem 0;
+  padding: 0.7rem 0.8rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 15px;
+  background: #f9f9f9;
+  color: #0070f3;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 6px 15px rgba(0,112,243,0.2);
+  transition: all 0.3s ease;
+}
+#subjectButtons button:hover {
+  background: linear-gradient(135deg,#0070f3,#00c6ff);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,112,243,0.35);
+}
+
+/* Quiz Questions */
+.quiz-question {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #f4f7ff;
+  border-left: 6px solid #0070f3;
+  border-radius: 12px;
+  transition: background 0.3s ease;
+}
+.quiz-question:hover { background: #e0f0ff; }
+.quiz-question p { margin-bottom: 0.5rem; font-weight: 500; color: #333; }
+
+/* Logout Button */
+button.logout {
+  margin-top: 1rem;
+  padding: 0.65rem 1.3rem;
+  background: linear-gradient(135deg,#ff3b3b,#ff6b6b);
+  color: #fff;
+  border: none;
+  border-radius: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+button.logout:hover {
+  background: linear-gradient(135deg,#c12a2a,#ff4b4b);
+  transform: translateY(-3px);
+}
+
+/* Inputs & Select */
+input, select {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: #0070f3;
+  box-shadow: 0 0 10px rgba(0,112,243,0.4);
+}
+
+/* Scrollbar */
+.books-grid::-webkit-scrollbar { width: 6px; }
+.books-grid::-webkit-scrollbar-thumb { background: #0070f3; border-radius: 3px; }
+.books-grid::-webkit-scrollbar-track { background: #e0e0e0; }
+
+/* Responsive */
+@media(max-width:600px){
+  .dashboard-container { padding: 1.2rem; }
+  #subjectButtons button { flex:1 1 100%; }
+  .book-card img { height: 130px; }
+  .books-grid { max-height: 300px; }
+}
+</style>
+</head>
+<body>
+
+<div class="dashboard-container">
+  <!-- Profile -->
+  <div class="profile-card" id="profileCard"></div>
+
+  <!-- Search & Category Filter -->
+  <div class="section">
+    <h3>Search Books</h3>
+    <input type="text" id="bookSearch" placeholder="Search by title or subject">
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+      <option value="English">English</option>
+      <option value="Urdu">Urdu</option>
+      <option value="Imlaniyat">Imlaniyat</option>
+      <option value="Physics">Physics</option>
+      <option value="Chemistry">Chemistry</option>
+      <option value="Math">Math</option>
+      <option value="Biology">Biology</option>
+      <option value="Mixed">Mixed</option>
+    </select>
+    <div class="books-grid" id="searchResults"></div>
+  </div>
+
+  <!-- Favorite Books -->
+  <div class="section">
+    <h3>Favorite Books</h3>
+    <div class="books-grid" id="favoritesGrid"></div>
+  </div>
+
+  <!-- History -->
+  <div class="section">
+    <h3>History</h3>
+    <div class="books-grid" id="historyGrid"></div>
+  </div>
+
+  <!-- Test / Quiz Section -->
+  <div class="section">
+   <h2>Take a Test</h2>
+<div class="test-section">
+
+<button onclick="openTest('tests/english_test.html')">English</button>
+<button onclick="openTest('tests/urdu_test.html')">Urdu</button>
+<button onclick="openTest('tests/physics_test.html')">Physics</button>
+<button onclick="openTest('tests/chemistry_test.html')">Chemistry</button>
+<button onclick="openTest('tests/math_test.html')">Math</button>
+<button onclick="openTest('tests/bio_test.html')">Biology</button>
+<button onclick="openTest('tests/imlaniyat_test.html')">Imlaniyat</button>
+<button onclick="openTest('tests/mixed_test.html')">Mixed Test</button>
+
+</div>
+
+<script>
+function openTest(page){
+    window.location.href = page
+}
+</script>
+
+  <div class="section">
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<script>
+// User info
+const user = JSON.parse(localStorage.getItem("user"));
+if(!user){ alert("Please login first!"); window.location.href="login.html"; }
+else{
+  const profileCard = document.getElementById("profileCard");
+  profileCard.innerHTML = `<img src="${user.profileImg}" alt="Profile Image">
+    <h2>${user.name}</h2>
+    <p><strong>Father Name:</strong> ${user.father}</p>
+    <p><strong>Email:</strong> ${user.email}</p>
+    <p><strong>Contact:</strong> ${user.contact}</p>`;
+}
+
+// Sample books
+const allBooks = [
+  { title:"Physics Basics", img:"https://via.placeholder.com/120x150?text=Physics", category:"Physics" },
+  { title:"Chemistry 101", img:"https://via.placeholder.com/120x150?text=Chemistry", category:"Chemistry" },
+  { title:"Biology Guide", img:"https://via.placeholder.com/120x150?text=Biology", category:"Biology" },
+  { title:"English Literature", img:"https://via.placeholder.com/120x150?text=English", category:"English" },
+  { title:"Urdu Poetry", img:"https://via.placeholder.com/120x150?text=Urdu", category:"Urdu" },
+  { title:"Imlaniyat Notes", img:"https://via.placeholder.com/120x150?text=Imlaniyat", category:"Imlaniyat" },
+  { title:"Math Master", img:"https://via.placeholder.com/120x150?text=Math", category:"Math" },
+  { title:"Mixed Knowledge", img:"https://via.placeholder.com/120x150?text=Mixed", category:"Mixed" },
+];
+
+// Favorites & history
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+let history = JSON.parse(localStorage.getItem("history")) || [];
+
+const favoritesGrid = document.getElementById("favoritesGrid");
+const historyGrid = document.getElementById("historyGrid");
+
+function createBookCard(book,parentGrid,isFavorite){
+  const div=document.createElement("div");
+  div.className="book-card";
+  div.innerHTML=`<img src="${book.img}" alt="${book.title}"><p>${book.title}</p>`;
+  div.onclick=function(){
+    if(!history.some(b=>b.title===book.title)) history.push(book);
+    localStorage.setItem("history",JSON.stringify(history));
+    alert(`You opened "${book.title}"`);
+  }
+  if(!isFavorite){
+    const favBtn=document.createElement("button");
+    favBtn.textContent="Add to Favorite";
+    favBtn.onclick=function(e){
+      e.stopPropagation();
+      if(!favorites.some(b=>b.title===book.title)) favorites.push(book);
+      localStorage.setItem("favorites",JSON.stringify(favorites));
+      loadFavorites();
+    }
+    div.appendChild(favBtn);
+  }
+  parentGrid.appendChild(div);
+}
+
+function loadFavorites(){ favoritesGrid.innerHTML=""; favorites.forEach(book=>createBookCard(book,favoritesGrid,true)); }
+function loadHistory(){ historyGrid.innerHTML=""; history.forEach(book=>createBookCard(book,historyGrid,true)); }
+books = allBooks; books.forEach(book=>createBookCard(book,historyGrid,false));
+loadFavorites(); loadHistory();
+
+// Search & category filter
+function displaySearchResults(books){
+  const grid = document.getElementById("searchResults");
+  grid.innerHTML = "";
+  books.forEach(book=>{
+    const div = document.createElement("div");
+    div.className = "book-card";
+    div.innerHTML = `<img src="${book.img}" alt="${book.title}"><p>${book.title}</p>`;
+    div.onclick = function(){
+      if(!history.some(b=>b.title===book.title)) history.push(book);
+      localStorage.setItem("history", JSON.stringify(history));
+      alert(`You opened "${book.title}"`);
+    }
+    const favBtn = document.createElement("button");
+    favBtn.textContent = "Add to Favorite";
+    favBtn.onclick = function(e){
+      e.stopPropagation();
+      if(!favorites.some(b=>b.title===book.title)) favorites.push(book);
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+      loadFavorites();
+    }
+    div.appendChild(favBtn);
+    grid.appendChild(div);
+  });
+}
+document.getElementById("bookSearch").addEventListener("input", function(){
+  const query = this.value.toLowerCase();
+  const filtered = allBooks.filter(b=>b.title.toLowerCase().includes(query) || b.category.toLowerCase().includes(query));
+  displaySearchResults(filtered);
+});
+document.getElementById("categoryFilter").addEventListener("change", function(){
+  const category = this.value;
+  const filtered = category ? allBooks.filter(b=>b.category===category) : allBooks;
+  displaySearchResults(filtered);
+});
+displaySearchResults(allBooks);
+
+// Quiz
+const allQuestions = {
+  "English":[ {q:"Which is a noun?", options:["Run","Dog","Quickly"], answer:1}, {q:"Select the verb:", options:["Jump","Cat","Red"], answer:0} ],
+  "Urdu":[ {q:"اخلاق کا مطلب کیا ہے؟", options:["Adab","Ilm","Taleem"], answer:0}, {q:"محبت کا مترادف کیا ہے؟", options:["Dost","Ishq","Jang"], answer:1} ],
+  "Imlaniyat":[ {q:"نماز کتنے رکعات کی ہوتی ہے؟", options:["2","3","4"], answer:2}, {q:"روزہ کس مہینے میں فرض ہوا؟", options:["Ramzan","Shaban","Muharram"], answer:0} ],
+  "Physics":[ {q:"Force = ?", options:["Mass x Acceleration","Mass + Acceleration","Mass / Acceleration"], answer:0}, {q:"Unit of Energy?", options:["Joule","Newton","Watt"], answer:0} ],
+  "Chemistry":[ {q:"H2O is?", options:["Water","Oxygen","Hydrogen"], answer:0}, {q:"Atomic number of Carbon?", options:["6","12","8"], answer:0} ],
+  "Math":[ {q:"2+2=?", options:["3","4","5"], answer:1}, {q:"Square root of 16?", options:["2","4","8"], answer:1} ],
+  "Biology":[ {q:"Photosynthesis occurs in?", options:["Chloroplast","Mitochondria","Nucleus"], answer:0}, {q:"Blood is pumped by?", options:["Heart","Lungs","Brain"], answer:0} ],
+  "Mixed":[] 
+};
+for(let key in allQuestions){ if(key!=="Mixed") allQuestions["Mixed"]=allQuestions["Mixed"].concat(allQuestions[key]); }
+
+let currentQuestions = [];
+function startQuiz(subject){
+  currentQuestions = allQuestions[subject];
+  const container = document.getElementById("quizContainer");
+  container.innerHTML="";
+  currentQuestions.forEach((q,i)=>{
+    const div=document.createElement("div");
+    div.className="quiz-question";
+    div.innerHTML=`<p>${i+1}. ${q.q}</p>`;
+    q.options.forEach((opt,j)=>{
+      const id=`q${i}_opt${j}`;
+      div.innerHTML+=`<label><input type="radio" name="q${i}" value="${j}" id="${id}"> ${opt}</label><br>`;
+    });
+    container.appendChild(div);
+  });
+  document.getElementById("submitQuizBtn").style.display="inline-block";
+  document.getElementById("quizResult").textContent="";
+}
+
+function submitQuiz(){
+  let score=0;
+  currentQuestions.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="q${i}"]:checked`);
+    if(selected && parseInt(selected.value)===q.answer) score++;
+  });
+  document.getElementById("quizResult").textContent=`Your score: ${score} / ${currentQuestions.length}`;
+}
+
+function logout(){ alert("Logged out!"); window.location.href="index.html"; }
+</script>
+
+</body>
+</html>

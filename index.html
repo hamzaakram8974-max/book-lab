@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookVerse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif; }
+    body { background:#f9f9f9; color:#333; }
+    a { text-decoration:none; color: inherit; }
+    img { max-width:100%; display:block; }
+
+    .navbar { display:flex; justify-content: space-between; align-items: center; padding:1rem 2rem; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.1); position: sticky; top:0; z-index:100; }
+    .navbar .logo { font-weight:700; font-size:1.5rem; color:#0070f3; }
+    .navbar ul { display:flex; gap:1rem; list-style:none; }
+    .navbar ul li a { padding:0.5rem 1rem; border-radius:5px; transition:0.3s; }
+    .navbar ul li a:hover { background:#0070f3; color:#fff; }
+
+    .hero { text-align:center; padding:3rem 1rem; background: linear-gradient(to right,#0070f3,#00bcd4); color:#fff; }
+    .hero h1 { font-size:2.5rem; margin-bottom:1rem; }
+    .hero p { font-size:1.2rem; margin-bottom:2rem; }
+    .search-bar { display:flex; max-width:600px; margin:0 auto; }
+    .search-bar input { flex:1; padding:0.8rem 1rem; border-radius:5px 0 0 5px; border:none; font-size:1rem; }
+    .search-bar button { padding:0.8rem 1.5rem; border:none; border-radius:0 5px 5px 0; background:#fff; color:#0070f3; font-weight:700; cursor:pointer; transition:0.3s; }
+    .search-bar button:hover { background:#f0f0f0; }
+
+    .categories { max-width:1200px; margin:2rem auto; text-align:center; }
+    .categories div { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; margin-top:1rem; }
+    .categories a { padding:0.5rem 1rem; background:#0070f3; color:#fff; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .categories a:hover { background:#005bb5; }
+
+    .books-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5rem; padding:2rem; max-width:1200px; margin:0 auto; }
+    .book-card { background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s; }
+    .book-card:hover { transform: translateY(-5px); }
+    .book-card img { width:100%; height:250px; object-fit:cover; }
+    .book-card .content { padding:1rem; }
+    .book-card h3 { font-size:1.1rem; margin-bottom:0.5rem; }
+    .book-card p { font-size:0.9rem; color:#555; margin-bottom:0.5rem; }
+    .book-card a { display:inline-block; margin-top:0.5rem; padding:0.5rem 1rem; background:#0070f3; color:#fff; border-radius:5px; font-size:0.9rem; transition:0.3s; }
+    .book-card a:hover { background:#005bb5; }
+
+    footer { background:#111; color:#fff; text-align:center; padding:2rem; margin-top:2rem; }
+
+    @media(max-width:600px){
+      .hero h1 { font-size:2rem; }
+      .hero p { font-size:1rem; }
+      .search-bar { flex-direction:column; }
+      .search-bar input, .search-bar button { width:100%; border-radius:5px; margin:0.3rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">BookVerse</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="signup.html">Sign Up</a></li>
+     <li><a href="typing.html">Typing</a></li>
+
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>Welcome to BookVerse</h1>
+  <p>Read thousands of books online – anytime, anywhere!</p>
+  <div class="search-bar">
+    <input type="text" placeholder="Search books by title, author, or genre" id="searchInput">
+    <button id="searchBtn">Search</button>
+  </div>
+</section>
+
+<section class="categories">
+  <h2>Book Categories</h2>
+  <div>
+    <a href="#" data-genre="All">All</a>
+    <a href="#" data-genre="Computer">Computer</a>
+    <a href="#" data-genre="Islamic">Islamic</a>
+    <a href="#" data-genre="English">English</a>
+    <a href="#" data-genre="Urdu">Urdu</a>
+    <a href="#" data-genre="Novels">Novels</a>
+    <a href="#" data-genre="Stories">Stories</a>
+    <a href="#" data-genre="Physics">Physics</a>
+    <a href="#" data-genre="Chemistry">Chemistry</a>
+    <a href="#" data-genre="Biology">Biology</a>
+    <a href="#" data-genre="Medical">Medical</a>
+  </div>
+</section>
+
+<section class="books-grid" id="booksGrid"></section>
+
+<footer>
+  <p>&copy; 2026 BookVerse. All rights reserved.</p>
+</footer>
+
+<script>
+  const books = [
+    {title:"Learn JS", author:"Author A", genre:"Computer", content:"This is content of Learn JS."},
+    {title:"Physics 101", author:"Dr. X", genre:"Physics", content:"This is content of Physics 101."},
+    {title:"Chemistry Basics", author:"Dr. Y", genre:"Chemistry", content:"This is content of Chemistry Basics."},
+    {title:"Biology for Beginners", author:"Dr. Z", genre:"Biology", content:"This is content of Biology for Beginners."},
+    {title:"Islamic History", author:"Author B", genre:"Islamic", content:"This is content of Islamic History."},
+    {title:"English Grammar", author:"Author C", genre:"English", content:"This is content of English Grammar."},
+    {title:"Urdu Poetry", author:"Author D", genre:"Urdu", content:"This is content of Urdu Poetry."},
+    {title:"Novel One", author:"Author E", genre:"Novels", content:"This is content of Novel One."},
+    {title:"Story Book", author:"Author F", genre:"Stories", content:"This is content of Story Book."},
+    {title:"Medical Guide", author:"Dr. M", genre:"Medical", content:"This is content of Medical Guide."}
+  ];
+
+  const booksGrid = document.getElementById("booksGrid");
+  const searchInput = document.getElementById("searchInput");
+  const searchBtn = document.getElementById("searchBtn");
+
+  function renderBooks(filteredBooks){
+    booksGrid.innerHTML = "";
+    if(filteredBooks.length === 0){
+      booksGrid.innerHTML = "<p style='text-align:center;width:100%'>No books found!</p>";
+      return;
+    }
+    filteredBooks.forEach(book => {
+      const div = document.createElement("div");
+      div.className = "book-card";
+      div.innerHTML = `
+        <img src="https://via.placeholder.com/200x250?text=${book.title.replace(/\s/g,'+')}" alt="${book.title}">
+        <div class="content">
+          <h3>${book.title}</h3>
+          <p>Author: ${book.author}</p>
+          <p>Genre: ${book.genre}</p>
+          <a href="read.html?title=${encodeURIComponent(book.title)}">Read Now</a>
+        </div>
+      `;
+      booksGrid.appendChild(div);
+    });
+  }
+
+  // Initial render
+  renderBooks(books);
+
+  // Search
+  searchBtn.addEventListener("click", () => {
+    const query = searchInput.value.toLowerCase();
+    const filtered = books.filter(b => 
+      b.title.toLowerCase().includes(query) ||
+      b.author.toLowerCase().includes(query) ||
+      b.genre.toLowerCase().includes(query)
+    );
+    renderBooks(filtered);
+  });
+
+  searchInput.addEventListener("keypress", e => { if(e.key==="Enter") searchBtn.click(); });
+
+  // Category filter
+  document.querySelectorAll(".categories a").forEach(cat => {
+    cat.addEventListener("click", e => {
+      e.preventDefault();
+      const genre = cat.getAttribute("data-genre");
+      const filtered = genre === "All" ? books : books.filter(b => b.genre === genre);
+      renderBooks(filtered);
+    });
+  });
+
+  // Save books to localStorage for read page
+  localStorage.setItem("booksData", JSON.stringify(books));
+</script>
+
+</body>
+</html>
